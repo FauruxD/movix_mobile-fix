@@ -1,5 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_assets.dart';
@@ -40,28 +38,17 @@ class MovixImage extends StatelessWidget {
   }
 
   Widget _networkImage(String imagePath) {
-    if (kIsWeb) {
-      return Image.network(
-        imagePath,
-        width: width,
-        height: height,
-        fit: fit,
-        webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
-        frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-          if (wasSynchronouslyLoaded || frame != null) return child;
-          return const ColoredBox(color: AppColors.card);
-        },
-        errorBuilder: (_, _, _) => _localPosterFallback(imagePath),
-      );
-    }
-
-    return CachedNetworkImage(
-      imageUrl: imagePath,
+    return Image.network(
+      imagePath,
       width: width,
       height: height,
       fit: fit,
-      placeholder: (_, _) => const ColoredBox(color: AppColors.card),
-      errorWidget: (_, _, _) => _localPosterFallback(imagePath),
+      webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
+      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+        if (wasSynchronouslyLoaded || frame != null) return child;
+        return const ColoredBox(color: AppColors.card);
+      },
+      errorBuilder: (_, _, _) => _localPosterFallback(imagePath),
     );
   }
 

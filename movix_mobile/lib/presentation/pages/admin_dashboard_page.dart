@@ -1,9 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/services/web_file_picker.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/api_error.dart';
 import '../../core/utils/responsive.dart';
@@ -648,9 +650,8 @@ class _MovieFormDialogState extends ConsumerState<MovieFormDialog> {
   late final TextEditingController _rating;
   late final TextEditingController _posterPath;
   late final TextEditingController _videoPath;
-  String? _posterFilePath;
   String? _posterFileName;
-  XFile? _posterFile;
+  Uint8List? _posterFileBytes;
 
   @override
   void initState() {
@@ -756,7 +757,7 @@ class _MovieFormDialogState extends ConsumerState<MovieFormDialog> {
                     onPressed: loading ? null : _pickPoster,
                     icon: const Icon(Icons.image_outlined, size: 18),
                     label: Text(
-                      _posterFilePath == null
+                      _posterFileName == null
                           ? 'Pilih Poster'
                           : 'Poster dipilih',
                     ),
@@ -795,12 +796,11 @@ class _MovieFormDialogState extends ConsumerState<MovieFormDialog> {
   }
 
   Future<void> _pickPoster() async {
-    final image = await ImagePicker().pickImage(source: ImageSource.gallery);
+    final image = await pickPosterFile();
     if (image == null) return;
     setState(() {
-      _posterFilePath = image.path;
       _posterFileName = image.name;
-      _posterFile = image;
+      _posterFileBytes = image.bytes;
       _posterPath.text = image.name;
     });
   }
@@ -818,9 +818,8 @@ class _MovieFormDialogState extends ConsumerState<MovieFormDialog> {
           ? 'placeholder.jpg'
           : _posterPath.text.trim(),
       rating: double.tryParse(_rating.text.trim().replaceAll(',', '.')) ?? 0,
-      posterFilePath: _posterFilePath,
       posterFileName: _posterFileName,
-      posterFileBytes: await _posterFile?.readAsBytes(),
+      posterFileBytes: _posterFileBytes,
     );
 
     final notifier = ref.read(adminActionsProvider.notifier);

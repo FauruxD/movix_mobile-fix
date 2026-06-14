@@ -1,21 +1,18 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:web/web.dart' as web;
 
 class SecureStorageService {
-  const SecureStorageService(this._storage);
+  const SecureStorageService();
 
   static const tokenKey = 'movix_api_token';
 
-  final FlutterSecureStorage _storage;
+  Future<String?> readToken() async =>
+      web.window.localStorage.getItem(tokenKey);
 
-  Future<String?> readToken() {
-    return _storage.read(key: tokenKey);
+  Future<void> saveToken(String token) async {
+    web.window.localStorage.setItem(tokenKey, token);
   }
 
-  Future<void> saveToken(String token) {
-    return _storage.write(key: tokenKey, value: token);
-  }
-
-  Future<void> clearToken() {
-    return _storage.delete(key: tokenKey);
+  Future<void> clearToken() async {
+    web.window.localStorage.removeItem(tokenKey);
   }
 }

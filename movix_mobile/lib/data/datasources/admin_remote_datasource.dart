@@ -94,15 +94,8 @@ class AdminRemoteDataSource {
       data.files.add(
         MapEntry('poster', MultipartFile.fromBytes(bytes, filename: fileName)),
       );
-      return data;
     }
 
-    data.files.add(
-      MapEntry(
-        'poster',
-        await MultipartFile.fromFile(form.posterFilePath!, filename: fileName),
-      ),
-    );
     return data;
   }
 }

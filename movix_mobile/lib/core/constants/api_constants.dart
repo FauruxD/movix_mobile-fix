@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 class ApiConstants {
   const ApiConstants._();
 
@@ -7,12 +5,7 @@ class ApiConstants {
 
   static String get ci4BaseUrl {
     if (_baseUrlOverride.isNotEmpty) return _baseUrlOverride;
-    if (kIsWeb) return 'http://localhost/pweb/ci4/public';
-
-    return switch (defaultTargetPlatform) {
-      TargetPlatform.android => 'http://10.0.2.2/pweb/ci4/public',
-      _ => 'http://localhost/pweb/ci4/public',
-    };
+    return 'http://localhost/pweb/ci4/public';
   }
 
   static const moviesEndpoint = '/api/movies';

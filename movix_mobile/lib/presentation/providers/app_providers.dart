@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/api_constants.dart';
@@ -21,10 +20,7 @@ import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/movie_repository.dart';
 
 final secureStorageProvider = Provider<SecureStorageService>((ref) {
-  const storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
-  return const SecureStorageService(storage);
+  return const SecureStorageService();
 });
 
 final dioProvider = Provider<Dio>((ref) {

@@ -1,4 +1,4 @@
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive/hive.dart';
 
 import '../../data/models/movie_model.dart';
 import '../constants/api_constants.dart';
@@ -7,7 +7,7 @@ class HiveService {
   const HiveService._();
 
   static Future<void> init() async {
-    await Hive.initFlutter();
+    Hive.init(null, backendPreference: HiveStorageBackendPreference.native);
     await Future.wait([
       Hive.openBox<Map>(ApiConstants.favoritesBox),
       Hive.openBox<String>(ApiConstants.recentSearchesBox),

@@ -9,7 +9,6 @@ class MovieFormData {
     required this.videoPath,
     required this.posterPath,
     required this.rating,
-    this.posterFilePath,
     this.posterFileName,
     this.posterFileBytes,
   });
@@ -21,14 +20,11 @@ class MovieFormData {
   final String videoPath;
   final String posterPath;
   final double rating;
-  final String? posterFilePath;
   final String? posterFileName;
   final Uint8List? posterFileBytes;
 
-  bool get hasPosterFile {
-    return (posterFilePath != null && posterFilePath!.isNotEmpty) ||
-        (posterFileBytes != null && posterFileBytes!.isNotEmpty);
-  }
+  bool get hasPosterFile =>
+      posterFileBytes != null && posterFileBytes!.isNotEmpty;
 
   Map<String, dynamic> toJson() {
     return {

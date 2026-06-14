@@ -15,7 +15,7 @@
 
 - `home/dashboard.php` -> `HomePage`: koleksi film, trending banner, semua film, new releases, category chip, infinite scroll.
 - `home/detail.php` -> `DetailMoviePage`: backdrop/poster-adapted hero, rating, genre, title, sinopsis, play button, related movies.
-- `home/watch.php` -> `PlayerPage`: better_player, fullscreen landscape, quality selector via Archive.org metadata, subtitle source, resume playback.
+- `home/watch.php` -> `PlayerPage`: Archive.org diputar lewat iframe embed Web, sedangkan MP4 langsung diputar lewat elemen HTML video Web dengan resume playback.
 - `favorite/index.php` -> `FavoritesPage`: grid favorite dari Hive dan rekomendasi film lain.
 - `genre/index.php` -> `GenrePage`: genre card besar sesuai screenshot mobile.
 - `genre/genre_movies.php` -> `GenreMoviesPage`: back link dan grid 3 kolom compact.
@@ -28,5 +28,5 @@
 - Model Flutter mengikuti tabel CI4 `films`: `id`, `title`, `genre`, `year`, `video_path`, `poster_path`, `rating`, `description`, `created_at`.
 - `MovieRemoteDataSource` memakai Dio dan disiapkan untuk endpoint JSON `/api/movies`.
 - Jika endpoint belum tersedia, `MovieRepository` fallback ke mock data dari aset CI4 agar desain dapat langsung diuji.
-- `ArchiveVideoService` membaca `https://archive.org/metadata/{identifier}` untuk memilih file video playable dan menyusun quality map untuk `better_player`.
+- `ArchiveVideoService` menyelesaikan sumber video menjadi Archive.org embed atau MP4 langsung tanpa dependency player native.
 - Favorite, recent search, dan resume playback disimpan lokal menggunakan Hive.
