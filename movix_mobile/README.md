@@ -2,6 +2,15 @@
 
 Aplikasi Flutter Web untuk Movix. Backend berada di folder `../ci4`.
 
+## Kebutuhan
+
+- Flutter SDK dengan Dart 3.11 atau lebih baru.
+- Chrome/Edge untuk menjalankan target Web.
+- Backend CI4 aktif di Laragon atau web server lain.
+- Backend membutuhkan PHP 8.1+ dan MySQL.
+
+Project ini hanya mendukung Flutter Web. Tidak perlu Android emulator.
+
 ## Jalankan
 
 ```bash

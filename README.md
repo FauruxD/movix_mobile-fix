@@ -9,6 +9,18 @@ ci4/            Backend CI4, API, database migration, upload poster
 movix_mobile/   Aplikasi Flutter Web
 ```
 
+## Kebutuhan Sistem
+
+- PHP 8.1 atau lebih baru. Direkomendasikan PHP 8.2.
+- Composer 2.x.
+- MySQL 8.x atau MariaDB yang kompatibel.
+- Web server Apache/Nginx. Untuk Laragon, aktifkan Apache dan MySQL.
+- PHP extension: `intl`, `mbstring`, `mysqli`, dan `fileinfo`.
+- Flutter SDK dengan Dart 3.11 atau lebih baru.
+- Browser Chrome/Edge untuk menjalankan Flutter Web.
+
+Tidak perlu Android Studio, Android SDK, atau emulator karena aplikasi Flutter hanya ditargetkan untuk Web.
+
 ## Clone Dari Nol
 
 ```bash
@@ -22,6 +34,13 @@ cd movix_mobile
 
 ```text
 C:\laragon\www\pweb
+```
+
+Pastikan PHP CLI yang dipakai terminal adalah PHP dari Laragon versi 8.1+:
+
+```bash
+php -v
+composer -V
 ```
 
 2. Buat database MySQL:
